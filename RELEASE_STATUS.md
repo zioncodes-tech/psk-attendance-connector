@@ -13,6 +13,6 @@ Outstanding release steps:
 5. Verify trusted signatures and timestamps, then test the exact build on an enforcement-enabled Windows client, including background operation and a restart.
 6. Only after those checks, publish the signed installer and update the application's download.
 
-Development downloads will appear in this repository's Releases after its public Windows build passes. They are marked prerelease and unsigned, and are not presented as production-ready. No build has been run from the new public repository yet.
+Development downloads appear in this repository's Releases after its public Windows build passes. They are marked prerelease and unsigned, and are not presented as production-ready. Check Actions for the latest build/test result; hardware and Smart App Control client checks remain separate.
 
 See [Code signing policy](CODE_SIGNING_POLICY.md) and [privacy policy](PRIVACY.txt).

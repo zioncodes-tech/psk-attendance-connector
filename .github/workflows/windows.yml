@@ -51,9 +51,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = 'development-' + $env:GITHUB_SHA.Substring(0, 12)
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --target $env:GITHUB_SHA --prerelease --title ('UNSIGNED DEVELOPMENT ONLY - ' + $tag) --notes-file RELEASE_STATUS.md target/attendance-windows/release/*
+          $releases = gh release list --limit 100 --json tagName | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Unable to list development releases' }
+          if (-not ($releases | Where-Object { $_.tagName -eq $tag })) {
+            $files = @(Get-ChildItem target/attendance-windows/release -File | ForEach-Object { $_.FullName })
+            if ($files.Count -lt 5) { throw 'Development candidate files are incomplete' }
+            gh release create $tag --target $env:GITHUB_SHA --prerelease --title ('UNSIGNED DEVELOPMENT ONLY - ' + $tag) --notes-file RELEASE_STATUS.md @files
             if ($LASTEXITCODE -ne 0) { throw 'Development candidate release failed' }
           }
-
