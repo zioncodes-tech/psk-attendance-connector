@@ -1,0 +1,18 @@
+{
+  "endpoint": "",
+  "key_env": "PSK_ATTENDANCE_KEY",
+  "source_glob": "",
+  "state_file": "",
+  "format": "csv",
+  "encoding": "utf-8-sig",
+  "columns": {
+    "employee_code": "",
+    "timestamp": "",
+    "direction": ""
+  },
+  "directions": {},
+  "date_format": "",
+  "source": "export",
+  "timezone": "",
+  "connector_id": ""
+}

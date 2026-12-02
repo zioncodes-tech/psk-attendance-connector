@@ -1,0 +1,4 @@
+# Optional direct ZK-protocol reader. No vendor attendance application is needed.
+pyzk==0.9
+future==1.0.0
+tzdata==2026.6

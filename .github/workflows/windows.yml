@@ -1,0 +1,59 @@
+name: Verify unsigned Windows development candidate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: attendance-oss-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    if: github.repository == 'zioncodes-tech/psk-attendance-connector' && github.event.repository.private == false
+    permissions:
+      contents: write
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Verify production task lifecycle on disposable runner
+        shell: powershell
+        run: python tools/attendance-bridge/windows/test_task_lifecycle.py
+      - name: Build unsigned development candidate
+        shell: powershell
+        run: tools/attendance-bridge/windows/build.ps1
+      - name: Verify install, upgrade, unattended runtime and uninstall
+        shell: powershell
+        run: tools/attendance-bridge/windows/test_install.ps1
+      - name: Inventory Windows trust and confirm unsigned release is rejected
+        shell: powershell
+        run: |
+          tools/attendance-bridge/windows/verify-signatures.ps1
+          $rejected = $false
+          try {
+            tools/attendance-bridge/windows/verify-signatures.ps1 -RequireTrusted -ExpectedPublisherThumbprint ('0' * 40)
+          } catch { $rejected = $true }
+          if (-not $rejected) { throw 'An unsigned candidate passed the production signing gate' }
+          $report = Get-Content target/attendance-windows/release/SIGNATURES.json -Raw | ConvertFrom-Json
+          if ($report.trustedReleaseReady) { throw 'Unsigned candidate was incorrectly marked trusted' }
+      - name: Publish clearly labelled review candidate without Actions artifact storage
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = 'development-' + $env:GITHUB_SHA.Substring(0, 12)
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --target $env:GITHUB_SHA --prerelease --title ('UNSIGNED DEVELOPMENT ONLY - ' + $tag) --notes-file RELEASE_STATUS.md target/attendance-windows/release/*
+            if ($LASTEXITCODE -ne 0) { throw 'Development candidate release failed' }
+          }
+

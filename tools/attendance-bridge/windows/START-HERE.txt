@@ -1,0 +1,66 @@
+PSK ATTENDANCE CONNECTOR 1.0.3 — WINDOWS 10/11, 64-BIT
+
+UNSIGNED DEVELOPMENT CANDIDATE - NOT A PRODUCTION UPDATE.
+Free signing approval is being prepared; no certificate has been granted.
+This build may be blocked by Windows. Keep Windows protection enabled.
+Read RELEASE_STATUS.md before installing on any client PC.
+
+Python and the supported ZK-compatible reader are included in this installer.
+No Python, pip, terminal commands or vendor attendance application are needed on
+this PC for the supported protocol. Other device protocols need a matching reader.
+
+1. Open PSK-Attendance-Setup.exe as the PC administrator, then choose Install.
+2. In PSK select Payroll > Attendance > Device records > Automatic device
+   connection. Choose Store PC connector, save the real machine settings,
+   download its setup JSON and copy the connection key. Map the employee codes.
+3. In the setup window select that JSON, enter the application key and confirmed
+   machine Comm Key, then click Test device. This test reads attendance only.
+4. Verify the correct device/timezone, attendance calculation and employee mappings. Tick the upload
+   confirmation and choose Enable automatic sync. Initial setup needs internet.
+5. Check one real IN/OUT in PSK, restart the PC, and check Last sync again.
+
+AFTER SETUP
+- It runs automatically at Windows startup and every minute under Windows Local
+  Service. A Windows user need not sign in. Closing Chrome does not stop it.
+- Keep this PC powered on and on the fingerprint machine's network. Keep the
+  device clock correct. The connector never sets the machine clock or erases logs.
+- Offline/failed uploads retain the saved queue and retry; duplicate punches are
+  not credited twice. A machine that is offline must reconnect before its unseen
+  punches can be read. Do not clear its logs until successful comparison/sync.
+- View Last sync and Review records in the application. Missing employee mapping
+  and unknown punch states need review. Existing approved manual corrections stay.
+
+EXISTING PYTHON CONNECTOR
+Do not delete it or its queue. Use this same connection's setup file/key, select
+its .sqlite3 queue in the setup window and tick Replace old scheduled connector.
+The old task is disabled only after the AWS key is checked; its original queue
+is retained. A queue for a different device/store/server cannot be imported.
+If the old connector ran under another Windows user, ask that PC administrator
+for its matching queue; do not assume another user's encrypted key is portable.
+
+UPDATES AND RECOVERY
+Run the new installer over the same program folder. Program files are separate
+from saved settings/credentials/queue, so normal updates and restarts retain data.
+Program: C:\Program Files\PSK Attendance
+Data: C:\ProgramData\PSKAttendance\Machine\<connection ID>
+Task Scheduler: PSK Attendance Machine <connection ID>
+Uninstall stops this package's tasks and removes program files; saved data stays.
+A full format or failed disk can destroy local unsent data. Synced AWS history
+remains. Reinstall, configure the correct connection, and recover retained device
+logs/queue where available; Windows-protected credentials belong to this PC.
+
+COMMISSIONING
+Software build checks do not verify the physical device's model/firmware. Compare
+one actual check-in/out, employee mapping, hours, internet recovery and a PC reboot
+before replacing the old downloader. The package is not code-signed; follow the
+client's normal software approval policy instead of disabling Windows protection.
+
+VERSION 1.0.1
+Fixes first-install automatic sync setup when no previous scheduled task exists.
+Close the connector window before installing this update over the same folder.
+Keep the existing setup JSON and connection key. No uninstall is needed.
+
+EMPLOYEE NAME UPLOAD
+Upload the employee name/code from PSK first. On the terminal open that code,
+replace the former employee fingerprints with the new employee fingerprints,
+then confirm enrollment and activate attendance in PSK. Test a new punch after activation.

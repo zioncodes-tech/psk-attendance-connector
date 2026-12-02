@@ -1,0 +1,54 @@
+PSK ATTENDANCE CONNECTOR - PRIVACY AND SYSTEM CHANGES
+
+This connector communicates with the attendance terminal and HTTPS attendance
+server selected by the person installing or operating it. There is no fixed
+production endpoint and no advertising, analytics or crash-reporting service.
+
+DATA READ AND SENT
+Attendance synchronisation reads employee codes, punch timestamps and punch
+states. It sends those fields to the configured HTTPS attendance server using
+that connection's application key. When no new punches exist, an empty upload
+can confirm connectivity. The terminal adapter may read employee profiles to
+resolve codes or verify an explicitly authorised name/code update. It does not
+upload fingerprint images or biometric templates to the attendance server.
+
+When employee upload is authorised in the application, the server supplies a
+name/code command. The connector verifies the configured terminal serial,
+updates the specified profile and reports command success/failure to that
+server. Replacement may clear the old profile's card/password fields; enrolled
+fingerprints must be replaced at the terminal before attendance activation.
+
+LOCAL STORAGE AND RETENTION
+The device-bound SQLite queue stores punch records, including acknowledged
+records. No automatic retention expiry is currently implemented. Settings,
+queue, status and Windows-protected connection credentials are stored below
+C:\ProgramData\PSKAttendance\Machine. Administrators, SYSTEM and Local Service
+have the configured folder access. Windows machine encryption protects the
+saved secrets; it is not a replacement for administrator/device access control.
+
+PROGRAM AND BACKGROUND TASK
+Installation needs administrator permission and writes program files under
+Program Files. Automatic sync is opt-in in the setup window, after a no-upload
+device test and operator authorisation. Enabling it creates this connection's
+Windows scheduled task under Local Service at startup and every minute. The
+task can operate without a user login. Existing queue migration is optional.
+
+Uninstall removes the program and its automatic tasks. Saved settings and queues
+are retained to support recovery. If the organisation needs those records
+removed, its authorised administrator must arrange that separately under its
+attendance retention rules. Do not remove unsent records during migration.
+
+YOUR CHOICES
+Do not enable automatic sync unless authorised. Revoke the application key or
+disable the connection's scheduled task to stop uploads. The configured server
+operator controls server-side employee mapping, access, retention and deletion.
+Contact that operator for attendance-data requests. For connector code issues,
+use the repository security reporting instructions; do not post personnel data,
+keys, exported logs or biometric records in public issues.
+
+THIRD PARTIES
+The bundled Python runtime and third-party libraries operate locally. Their
+licenses and source notices are supplied with the build. GitHub Actions and
+package registries are used to build the software; employee/device settings
+must never be supplied to those build jobs. Any future signing provider receives
+software artifacts, not operator configuration or attendance databases.

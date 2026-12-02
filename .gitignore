@@ -1,0 +1,13 @@
+target/
+__pycache__/
+*.py[cod]
+.venv/
+config.json
+credentials.json
+*.sqlite3*
+*.db
+*.pfx
+*.p12
+*.key
+.env*
+attendance-*.json

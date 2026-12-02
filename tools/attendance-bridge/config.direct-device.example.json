@@ -1,0 +1,15 @@
+{
+  "source": "zk_tcp",
+  "endpoint": "",
+  "key_env": "PSK_ATTENDANCE_KEY",
+  "state_file": "",
+  "device": {
+    "host": "",
+    "expected_serial": "",
+    "port": null,
+    "communication_password_env": "PSK_DEVICE_PASSWORD"
+  },
+  "directions": {},
+  "timezone": "",
+  "connector_id": ""
+}
